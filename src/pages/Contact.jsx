@@ -40,7 +40,7 @@ export default function Contact() {
         <aside className="panel"><h2>About this form</h2><p className="muted">This classroom demo validates your message in the browser.</p></aside>
         <form className="panel" noValidate onSubmit={submit}>
           <h2>Send a Message</h2>
-          {success && <p className="success" role="status">Form submitted successfully! Thank you for trying the demo.</p>}
+          {success && <p className="success" role="status">Validation passed. No message was sent.</p>}
           {fields.map(({ name, label, type, autoComplete }) => {
             const error = touched[name] && errors[name]
             const describedBy = [name === "message" && "message-count", error && `${name}-error`].filter(Boolean).join(" ")
