@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import { ArrowRight } from "lucide-react"
 import FavouriteButton from "./FavouriteButton"
 
-function CocktailCard({ cocktail }) {
+function CocktailCard({ cocktail, Heading = "h2" }) {
   return (
     <article className="card">
       <div className="card-image">
@@ -13,7 +13,7 @@ function CocktailCard({ cocktail }) {
       </div>
       <div className="card-body">
         <p className="eyebrow">{cocktail.strCategory}</p>
-        <h3>{cocktail.strDrink}</h3>
+        <Heading>{cocktail.strDrink}</Heading>
         <p className="muted">{cocktail.strGlass}</p>
         <Link className="button secondary" to={`/cocktails/${cocktail.idDrink}`}
           aria-label={`View recipe for ${cocktail.strDrink}`}>View Recipe <ArrowRight size={17} aria-hidden="true" /></Link>

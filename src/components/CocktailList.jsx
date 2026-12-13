@@ -1,8 +1,8 @@
 import CocktailCard from "./CocktailCard"
 
-export default function CocktailList({ cocktails }) {
+export default function CocktailList({ cocktails, Heading = "h2" }) {
   if (!cocktails.length) {
-    return <div className="state"><h3>No cocktails found</h3><p>Try another search or category.</p></div>
+    return <div className="state"><Heading>No cocktails found</Heading><p>Try another search or category.</p></div>
   }
-  return <div className="grid">{cocktails.map((cocktail) => <CocktailCard key={cocktail.idDrink} cocktail={cocktail} />)}</div>
+  return <div className="grid">{cocktails.map((cocktail) => <CocktailCard Heading={Heading} key={cocktail.idDrink} cocktail={cocktail} />)}</div>
 }
