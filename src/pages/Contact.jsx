@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { validateContact } from "../utils/validation"
 
 const initial = { name: "", email: "", subject: "", message: "" }
@@ -12,6 +12,7 @@ const fields = [
 export default function Contact() {
   const [form, setForm] = useState(initial)
   const [touched, setTouched] = useState({})
+  const firstField = useRef(null)
   const [success, setSuccess] = useState(false)
   const errors = validateContact(form)
   const valid = Object.keys(errors).length === 0
@@ -19,6 +20,7 @@ export default function Contact() {
   function reset() {
     setForm(initial)
     setTouched({})
+    firstField.current?.focus()
     setSuccess(false)
   }
 
@@ -40,7 +42,7 @@ export default function Contact() {
         <aside className="panel"><h2>About this form</h2><p className="muted">This classroom demo validates your message in the browser.</p></aside>
         <form className="panel" noValidate onSubmit={submit}>
           <h2>Send a Message</h2>
-          {success && <p className="success" role="status">Form submitted successfully! Thank you for trying the demo.</p>}
+          {success && <p className="success" role="status">Validation passed. No message was sent.</p>}
           {fields.map(({ name, label, type, autoComplete }) => {
             const error = touched[name] && errors[name]
             const describedBy = [name === "message" && "message-count", error && `${name}-error`].filter(Boolean).join(" ")
@@ -70,7 +72,7 @@ export default function Contact() {
                   </select>
                 ) : name === "message" ? (
                   <><textarea {...props} rows={5} maxLength={500} /><small id="message-count">{form.message.length}/500 characters</small></>
-                ) : <input {...props} type={type} autoComplete={autoComplete} />}
+                ) : <input ref={name === "name" ? firstField : undefined} {...props} type={type} autoComplete={autoComplete} />}
                 {error && <p className="field-error" id={`${name}-error`}>{error}</p>}
               </div>
             )

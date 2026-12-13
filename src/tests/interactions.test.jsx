@@ -28,7 +28,8 @@ it("submits valid form data and shows a success message", async () => {
   await user.type(screen.getByLabelText("Message"), "This is a good website.")
   expect(submit).toBeEnabled()
   await user.click(submit)
-  expect(screen.getByRole("status")).toHaveTextContent("Form submitted successfully!")
+  expect(screen.getByLabelText("Full Name")).toHaveFocus()
+  expect(screen.getByRole("status")).toHaveTextContent("Validation passed. No message was sent.")
 })
 
 it("keeps the selected letter after returning from a recipe", async () => {
@@ -54,3 +55,4 @@ it("keeps the selected letter after returning from a recipe", async () => {
     window.history.replaceState(null, "", "/")
   }
 })
+

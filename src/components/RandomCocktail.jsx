@@ -18,10 +18,13 @@ export default function RandomCocktail() {
     setError("")
     try {
       const [cocktail] = await fetchCocktails(getRandomCocktail(), controller.signal)
-      if (!cocktail) throw new Error("No cocktail found.")
+      if (!cocktail?.idDrink) {
+        if (!controller.signal.aborted) setError("No recipe returned. Try another random pick.")
+        return
+      }
       if (!controller.signal.aborted) navigate(`/cocktails/${cocktail.idDrink}`)
     } catch {
-      if (!controller.signal.aborted) setError("Could not find a cocktail. Please try again.")
+      if (!controller.signal.aborted) setError("Could not load a recipe. Check your connection and try again.")
     } finally {
       if (!controller.signal.aborted) setLoading(false)
     }
