@@ -20,6 +20,7 @@ export default function Contact() {
   function reset() {
     setForm(initial)
     setTouched({})
+    firstField.current?.focus()
     setSuccess(false)
   }
 
@@ -85,4 +86,3 @@ export default function Contact() {
     </section>
   )
 }
-
