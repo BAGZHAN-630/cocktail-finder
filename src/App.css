@@ -36,7 +36,9 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.7rem); }
   color-scheme: light;
 }
 main { flex: 1; scroll-margin-top: 10rem; }
-main:focus { outline: none; }
+main:focus-visible { outline-offset: -4px; }
+main :focus-visible { scroll-margin-block: 11rem 1rem; }
+.recipe, .card-body { overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .container { width: min(92%, 1180px); margin-inline: auto; }
 .header { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--border); }
@@ -74,7 +76,7 @@ footer { background: var(--surface); border-top: 1px solid var(--border); }
   --bg: #101713;
   color: #fffaf0;
   background: #14271c linear-gradient(90deg, #0b1711 0%, #101d15d9 49%, #16291b78 100%);
-  background-image: linear-gradient(90deg, #0b1711 0%, #101d15df 52%, #16291b7a 100%), url("https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=1600&auto=format&fit=crop");
+  background-image: linear-gradient(90deg, #0b1711 0%, #101d15df 52%, #101d15cc 100%), url("https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=1600&auto=format&fit=crop");
   background-size: cover;
   background-position: center;
   padding-block: clamp(5rem, 14vw, 10rem);
