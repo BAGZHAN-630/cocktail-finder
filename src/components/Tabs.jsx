@@ -11,6 +11,8 @@ export default function Tabs({ children }) {
   const id = useId()
 
   function handleKeyDown(event, index) {
+    // Leave browser navigation and system shortcuts alone.
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     let nextIndex
     if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length
     else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length
