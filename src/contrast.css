@@ -1,0 +1,10 @@
+/* Strong control edges in light mode, with quieter panel dividers. */
+.app.light :is(input, textarea, select, .icon-button, .favourite, .alphabet button, [role="tab"]) {
+  --border: #62776a;
+}
+.app.light .hero { --error: #ffb7b7; }
+.app.light .card-image .favourite:focus-visible {
+  box-shadow: 0 0 0 7px #fffdf7;
+}
+.nav nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .28em; }
+[role="tab"][aria-selected="true"] { box-shadow: inset 0 -3px currentColor; }
