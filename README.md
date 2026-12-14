@@ -34,7 +34,19 @@ npm run build
 npm run preview
 ```
 
-On 13 December 2026, 11 Vitest checks passed (3 utility, 3 component, 5 interaction), ESLint passed and Vite built dist. Local Chrome Lighthouse 13.8.0 Accessibility scored 100 on all six routes below, using 11000 for details and /missing for the fallback. At 360, 768 and 1280 CSS pixels all 18 document widths matched the viewport. [Mobile example](docs/recipe360.png) · [Keyboard validation](docs/invalid.png)
+On 15 December 2026 the production build and ESLint passed. Vitest passed all **22 tests across 12 files**.
+
+| Type | Passed | Examples |
+| --- | ---: | --- |
+| Unit and hook | 8 | Filtering, sorting, validation, 500 ms debounce, timeout, cancellation and storage failures |
+| Component | 4 | Recipe links, loading, error feedback and a missing recipe |
+| Interaction | 10 | Search navigation, retry, theme, keyboard tabs, favourites and contact validation |
+
+**Live API check.** The M catalogue and Mojito lookup returned HTTP 200. Direct navigation to /cocktails/11000 and a reload both showed Mojito. Each request has a 12-second timeout. Changing the query cancels stale requests.
+
+**Local accessibility check.** All six routes below scored 100/100 in Lighthouse 13.8.0 mobile Accessibility using ID 11000 and /missing. At 360, 768 and 1280 CSS pixels all 18 page widths matched the viewport. Separate checks with a fixed recipe covered 48 combinations of six routes, two themes and four viewports including 740 × 360 landscape. No horizontal overflow or axe text contrast violations were observed in those samples.
+
+[Verification details](docs/accessibility.md) · [Light theme](docs/light.png) · [Mobile example](docs/recipe360.png) · [Keyboard validation](docs/invalid.png)
 
 Try Tab and Enter on the skip link, Space on the heart, then arrow keys, Home and End on the tabs. On Contact, leave a one-letter name, use Shift+Tab to fix it, complete the form and press Enter. Focus returns to Full Name.
 
@@ -51,7 +63,7 @@ Try Tab and Enter on the skip link, Space on the heart, then arrow keys, Home an
 
 ## Responsibilities
 
-The pair confirmed the following division of responsibility. Git authorship is recorded separately in the commit history.
+Orazbek Bagzhan owns F1–F6 and Kuralbek Dauren owns F7–F12. The merged pull requests cover [keyboard and form improvements](https://github.com/BAGZHAN-630/cocktail-finder/pull/1), [recipe recovery tests](https://github.com/BAGZHAN-630/cocktail-finder/pull/2) and [API resilience, layout and accessibility](https://github.com/BAGZHAN-630/cocktail-finder/pull/3).
 
 | Requirement | Owner | Implementation |
 | --- | --- | --- |
@@ -61,12 +73,12 @@ The pair confirmed the following division of responsibility. Git authorship is r
 | F4 | Orazbek Bagzhan | AppProvider shares theme and favourites across routes |
 | F5 | Orazbek Bagzhan | BrowserRouter, navigation, detail parameter and fallback |
 | F6 | Orazbek Bagzhan | Contact fields, inline errors, disabled submit and local success |
-| F7 | Kuralbek Dauren (Kuralbek-Dauren) | TheCocktailDB requests, loading, failures and empty responses |
-| F8 | Kuralbek Dauren | Reusable useFetch and useLocalStorage |
+| F7 | Kuralbek Dauren (Kuralbek-Dauren) | TheCocktailDB requests, 12-second timeout, retry and empty results |
+| F8 | Kuralbek Dauren | useFetch cancellation and useLocalStorage recovery |
 | F9 | Kuralbek Dauren | Debounced queries, memoized filtering and memoized cards |
-| F10 | Kuralbek Dauren | Compound Tabs and Tabs.Tab with keyboard selection |
-| F11 | Kuralbek Dauren | Responsive CSS grids and wrapping controls |
-| F12 | Kuralbek Dauren | Semantic landmarks, skip link, visible focus, alt text and theme contrast |
+| F10 | Kuralbek Dauren | Compound Tabs and Tabs.Tab with keyboard selection and browser shortcut handling |
+| F11 | Kuralbek Dauren | Responsive grids, 44 px mobile controls and a static short-screen header |
+| F12 | Kuralbek Dauren | Semantic landmarks, skip link, visible focus, alt text and stronger light-theme control borders |
 
 ## Hosting and credits
 
@@ -75,4 +87,4 @@ Use the local run for the defense until a public URL is verified. Vercel require
 - React and React DOM render the interface. React Router DOM v6 handles navigation. Lucide React supplies icons. Styling uses plain CSS.
 - [TheCocktailDB](https://www.thecocktaildb.com/api.php) supplies recipes and drink photos via the educational v1/1 endpoints search.php (s or f), lookup.php (i) and random.php. The catalogue filters the returned set. [Unsplash](https://images.unsplash.com/photo-1470337458703-46ad1756a187) supplies the hero photograph.
 - Vite and its React plugin provide development and builds. Vitest, jsdom and Testing Library (React, user-event, jest-dom) support tests. ESLint uses the JS, React, hooks and refresh packages plus globals. Chrome Lighthouse and Playwright were used for external checks.
-- OpenAI Codex assisted with review, accessibility and error handling changes, regression tests, browser checks, documentation and defense materials. Both students should review and explain the code they present. Any additional earlier template or snippet sources remain to be confirmed by the pair.
+- OpenAI Codex assisted with code review, timeout and cancellation logic, CSS and keyboard fixes, regression tests, automated browser checks, documentation and defense materials. The team should verify any earlier third-party snippets before submission.
